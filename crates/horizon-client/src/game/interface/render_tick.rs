@@ -636,13 +636,6 @@ impl Game<'_> {
         let mob = self.mob_index.get(&self.mobs, id as u32)?;
         Some((TrackingTarget::Entity(id), mob_tracking_body(mob)))
     }
-            ),
-        };
-        let said = horizon_client::lang::get_or(key, fallback);
-        log::info!("Horizon: {said}");
-        self.system_message(horizon_client::text::Text::literal(said));
-    }
-
     pub(super) fn tick_particles(&mut self) {
         // A client mod's `clear_particles`, before this tick adds any.
         self.apply_mod_particle_clear();
